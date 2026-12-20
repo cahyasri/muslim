@@ -77,4 +77,150 @@ a.card:hover{transform:translateY(-2px);border-color:var(--acc)}
 
 footer{border-top:1px solid var(--line);background:var(--card);padding:20px 0;font-size:13.5px;color:var(--ink2)}
 footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
-.empty{grid-column:1/-1;text-align:center;padding:36px;color:var(--ink2);background:var(--card);
+.empty{grid-column:1/-1;text-align:center;padding:36px;color:var(--ink2);background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="./">🕌 PORTAL<span>.ISLAM</span></a>
+    <button class="btn ghost" id="themeBtn" aria-label="Ganti tema terang/gelap">🌓 Tema</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Kumpulan Modul Pembelajaran Interaktif Agama Islam</div>
+      <h1>Pilih Topik <span style="color:var(--acc)">Kajian Islam</span></h1>
+      <p class="lead">Pelajari dasar-dasar agama Islam yang wajib diketahui seorang Muslim secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat — Divisi Ilmiah Masjidilharam &amp; Masjid Nabawi, 1447 H) hingga modul lanjutan lainnya.</p>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <input type="search" id="q" placeholder="Cari topik (mis. akidah, bersuci, salat, zakat, puasa, haji, muamalat...)" aria-label="Cari topik materi">
+      </div>
+      <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
+    </div>
+
+    <div class="grid" id="topicGrid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Struktur: <code>islam/index.html</code> → <code>islam/&lt;topik&gt;/</code></span>
+    <span id="statCount"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+$("#themeBtn").onclick=function(){
+  var r=document.documentElement;
+  var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+
+var TOPICS=[
+  {
+    title:"01 · Hal-Hal yang Wajib Diketahui Seorang Muslim",
+    slug:"ma-la-yasa.html",
+    icon:"📖",
+    category:"Dasar Islam",
+    status:"ready",
+    statusLabel:"Tersedia",
+    meta:"Bab I–III · 153 hal · Glosarium · Kuis 12 Soal",
+    desc:"Ringkasan interaktif kitab Mā Lā Yasa'u al-Muslima Jahluhu (1447 H) oleh Divisi Ilmiah Masjidilharam & Masjid Nabawi: Akidah, Ibadah (Bersuci, Salat, Zakat, Puasa, Haji), & 10 Kaidah Muamalat."
+  },
+  {
+    title:"02 · Fiqih Thaharah & Salat Lengkap",
+    slug:"thaharah-salat/",
+    icon:"💧",
+    category:"Fiqih Ibadah",
+    status:"soon",
+    statusLabel:"Segera hadir",
+    meta:"Placeholder topik berikutnya",
+    desc:"Pendalaman praktis seputar jenis air, najis, wudu, tayamum, mandi wajib, syarat & rukun salat, hingga sujud sahwi dan salat jenazah."
+  },
+  {
+    title:"03 · Panduan Zakat, Puasa & Haji",
+    slug:"zakat-puasa-haji/",
+    icon:"🌙",
+    category:"Fiqih Ibadah",
+    status:"soon",
+    statusLabel:"Segera hadir",
+    meta:"Placeholder topik berikutnya",
+    desc:"Simulasi nisab & kadar zakat (ternak, hasil bumi, uang, dagang, fitrah), pembatal puasa, serta manasik haji tamatuk/ifrad/qiran."
+  },
+  {
+    title:"04 · Kaidah Muamalat Harta",
+    slug:"muamalat/",
+    icon:"⚖️",
+    category:"Muamalat",
+    status:"soon",
+    statusLabel:"Segera hadir",
+    meta:"Placeholder topik berikutnya",
+    desc:"Rincian praktis jual beli halal, penghindaran riba, garar, dan jual beli 'īnah dalam transaksi harian."
+  }
+];
+
+var activeCat="Semua";
+var cats=["Semua"];
+TOPICS.forEach(function(t){if(cats.indexOf(t.category)<0)cats.push(t.category)});
+
+function renderCats(){
+  var box=$("#catChips");box.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="chip";
+    b.textContent=c;
+    b.setAttribute("aria-pressed",c===activeCat);
+    b.onclick=function(){activeCat=c;renderCats();renderGrid()};
+    box.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  var q=$("#q").value.trim().toLowerCase();
+  var grid=$("#topicGrid");grid.innerHTML="";
+  var shown=0;
+  TOPICS.forEach(function(t){
+    if(activeCat!=="Semua" && t.category!==activeCat)return;
+    var hay=(t.title+" "+t.desc+" "+t.category+" "+t.meta).toLowerCase();
+    if(q && hay.indexOf(q)<0)return;
+    shown++;
+    var isReady=t.status==="ready";
+    var card=document.createElement(isReady?"a":"div");
+    card.className="card"+(isReady?"":" soon");
+    if(isReady)card.href=t.slug;
+    card.innerHTML=
+      '<div class="top">'+
+        '<div class="icon">'+t.icon+'</div>'+
+        '<span class="pill '+(isReady?"ok":"w")+'">'+t.statusLabel+'</span>'+
+      '</div>'+
+      '<h2>'+t.title+'</h2>'+
+      '<p>'+t.desc+'</p>'+
+      '<div class="meta">'+
+        '<span>'+t.meta+'</span>'+
+        (isReady?'<span class="go">Buka →</span>':'<span class="mono">'+t.slug+'</span>')+
+      '</div>';
+    grid.appendChild(card);
+  });
+  if(!shown){
+    grid.innerHTML='<div class="empty">Tidak ada materi yang cocok dengan pencarian Anda.</div>';
+  }
+  var readyCount=TOPICS.filter(function(t){return t.status==="ready"}).length;
+  $("#statCount").textContent=readyCount+" materi aktif dari "+TOPICS.length+" topik terdaftar";
+}
+
+$("#q").oninput=renderGrid;
+renderCats();
+renderGrid();
+})();
+</script>
+</body>
+</html>
