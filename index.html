@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portal Materi Agama Islam — Panduan Interaktif</title>
-<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam berdasarkan risalah resmi Badan Urusan Keagamaan Masjidilharam dan Masjid Nabawi: Mā Lā Yasa'u al-Muslima Jahluhu dan Ringkasan Akidah Islam.">
+<title>Portal Materi Agama Islam — muslim.cahyasri.web.id</title>
+<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam di muslim.cahyasri.web.id: Hal-Hal yang Wajib Diketahui Seorang Muslim (Akidah, Ibadah, Muamalat) dan Ringkasan Akidah Islam karya Syekh Muhammad bin Shalih al-Utsaimin.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://materi.cahyasri.web.id/islam/">
+<link rel="canonical" href="https://muslim.cahyasri.web.id/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Portal Materi Agama Islam — muslim.cahyasri.web.id">
 <meta property="og:title" content="Portal Materi Agama Islam — Panduan Interaktif">
 <meta property="og:description" content="Belajar dasar-dasar Agama Islam secara terstruktur, interaktif, dan mudah dipahami.">
+<meta property="og:url" content="https://muslim.cahyasri.web.id/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -83,7 +85,7 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 <body>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="./">🕌 PORTAL<span>.ISLAM</span></a>
+    <a class="brand" href="index.html">🕌 MUSLIM<span>.CAHYASRI</span></a>
     <button class="btn ghost" id="themeBtn" aria-label="Ganti tema terang/gelap">🌓 Tema</button>
   </div>
 </header>
@@ -93,12 +95,12 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     <div class="hero">
       <div class="kicker">Kumpulan Modul Pembelajaran Interaktif Agama Islam</div>
       <h1>Pilih Topik <span style="color:var(--acc)">Kajian Islam</span></h1>
-      <p class="lead">Pelajari dasar-dasar agama Islam secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat) hingga <b>02 · Ringkasan Akidah Islam</b> karya Syekh Muhammad bin Şālih al-'Uṡaimīn.</p>
+      <p class="lead">Pelajari dasar-dasar agama Islam yang wajib diketahui seorang Muslim secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat) hingga <b>02 · Ringkasan Akidah Islam</b> karya Syekh Muhammad bin Ṣāliḥ al-‘Uṡaimīn.</p>
     </div>
 
     <div class="controls">
       <div class="search">
-        <input type="search" id="q" placeholder="Cari topik (mis. akidah, tauhid, salat, zakat, puasa, haji, takdir...)" aria-label="Cari topik materi">
+        <input type="search" id="q" placeholder="Cari topik (mis. akidah, tauhid, salat, zakat, takdir, malaikat...)" aria-label="Cari topik materi">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
     </div>
@@ -109,7 +111,7 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 
 <footer>
   <div class="wrap foot">
-    <span>Struktur: <code>islam/index.html</code> → <code>islam/&lt;topik&gt;.html</code></span>
+    <span>Struktur satu folder: <code>index.html</code> · <code>ma-la-yasa.html</code> · <code>nubzah-fil-aqidah.html</code></span>
     <span id="statCount"></span>
   </div>
 </footer>
@@ -134,37 +136,37 @@ var TOPICS=[
     status:"ready",
     statusLabel:"Tersedia",
     meta:"Bab I–III · 153 hal · Glosarium · Kuis 12 Soal",
-    desc:"Ringkasan interaktif kitab Mā Lā Yasa'u al-Muslima Jahluhu (1447 H) oleh Divisi Ilmiah Masjidilharam & Masjid Nabawi: Akidah, Ibadah (Bersuci, Salat, Zakat, Puasa, Haji), & 10 Kaidah Muamalat."
+    desc:"Ringkasan interaktif risalah Mā Lā Yasa'u al-Muslima Jahluhu (1447 H) oleh Divisi Ilmiah Masjidilharam & Masjid Nabawi: Akidah, Ibadah (Bersuci, Salat, Zakat, Puasa, Haji), & 10 Kaidah Muamalat."
   },
   {
-    title:"02 · Ringkasan Akidah Islam",
+    title:"02 · Ringkasan Akidah Islam (Nubżah fī al-‘Aqīdah)",
     slug:"nubzah-fil-aqidah.html",
     icon:"🕋",
     category:"Akidah",
     status:"ready",
     statusLabel:"Tersedia",
-    meta:"106 hal · 6 Rukun Iman · Glosarium · Kuis 12 Soal",
-    desc:"Panduan interaktif kitab Nubżah fī al-'Aqīdah al-Islāmiyyah (1446 H) karya Syekh Muhammad bin Şālih al-'Uṡaimīn: Agama Islam, 5 Rukun Islam, 6 Pilar Akidah Islam, hingga 7 Tujuan Akidah."
+    meta:"106 hal · 6 Rukun Iman · 7 Tujuan Akidah · Kuis 12 Soal",
+    desc:"Panduan interaktif kitab Syarh Uṣūl al-Īmān karya Syekh Muhammad bin Ṣāliḥ al-‘Uṡaimīn (1446 H): Agama Islam, Rukun Islam, 6 Pilar Akidah Islam lengkap dengan dalil & bantahan kelompok menyimpang, serta 7 Tujuan Akidah."
   },
   {
-    title:"03 · Panduan Zakat, Puasa & Haji",
-    slug:"zakat-puasa-haji/",
+    title:"03 · Fiqih Thaharah & Salat Lengkap",
+    slug:"thaharah-salat.html",
+    icon:"💧",
+    category:"Fiqih Ibadah",
+    status:"soon",
+    statusLabel:"Segera hadir",
+    meta:"Slot topik berikutnya",
+    desc:"Pendalaman praktis seputar jenis air, najis, wudu, tayamum, mandi wajib, syarat & rukun salat, hingga sujud sahwi dan salat jenazah."
+  },
+  {
+    title:"04 · Panduan Zakat, Puasa & Haji",
+    slug:"zakat-puasa-haji.html",
     icon:"🌙",
     category:"Fiqih Ibadah",
     status:"soon",
     statusLabel:"Segera hadir",
-    meta:"Placeholder topik berikutnya",
+    meta:"Slot topik berikutnya",
     desc:"Simulasi nisab & kadar zakat (ternak, hasil bumi, uang, dagang, fitrah), pembatal puasa, serta manasik haji tamatuk/ifrad/qiran."
-  },
-  {
-    title:"04 · Kaidah Muamalat Harta",
-    slug:"muamalat/",
-    icon:"⚖️",
-    category:"Muamalat",
-    status:"soon",
-    statusLabel:"Segera hadir",
-    meta:"Placeholder topik berikutnya",
-    desc:"Rincian praktis jual beli halal, penghindaran riba, garar, dan jual beli 'īnah dalam transaksi harian."
   }
 ];
 
