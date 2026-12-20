@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portal Materi Agama Islam — Panduan Interaktif</title>
-<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam berdasarkan risalah Divisi Ilmiah Badan Urusan Keagamaan Masjidilharam dan Masjid Nabawi: Akidah, Ibadah, dan Muamalat.">
+<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam berdasarkan risalah resmi Badan Urusan Keagamaan Masjidilharam dan Masjid Nabawi: Mā Lā Yasa'u al-Muslima Jahluhu dan Ringkasan Akidah Islam.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://materi.cahyasri.web.id/islam/">
 <meta property="og:type" content="website">
@@ -93,12 +93,12 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     <div class="hero">
       <div class="kicker">Kumpulan Modul Pembelajaran Interaktif Agama Islam</div>
       <h1>Pilih Topik <span style="color:var(--acc)">Kajian Islam</span></h1>
-      <p class="lead">Pelajari dasar-dasar agama Islam yang wajib diketahui seorang Muslim secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat — Divisi Ilmiah Masjidilharam &amp; Masjid Nabawi, 1447 H) hingga modul lanjutan lainnya.</p>
+      <p class="lead">Pelajari dasar-dasar agama Islam secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat) hingga <b>02 · Ringkasan Akidah Islam</b> karya Syekh Muhammad bin Şālih al-'Uṡaimīn.</p>
     </div>
 
     <div class="controls">
       <div class="search">
-        <input type="search" id="q" placeholder="Cari topik (mis. akidah, bersuci, salat, zakat, puasa, haji, muamalat...)" aria-label="Cari topik materi">
+        <input type="search" id="q" placeholder="Cari topik (mis. akidah, tauhid, salat, zakat, puasa, haji, takdir...)" aria-label="Cari topik materi">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
     </div>
@@ -109,7 +109,7 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 
 <footer>
   <div class="wrap foot">
-    <span>Struktur: <code>islam/index.html</code> → <code>islam/&lt;topik&gt;/</code></span>
+    <span>Struktur: <code>islam/index.html</code> → <code>islam/&lt;topik&gt;.html</code></span>
     <span id="statCount"></span>
   </div>
 </footer>
@@ -137,14 +137,14 @@ var TOPICS=[
     desc:"Ringkasan interaktif kitab Mā Lā Yasa'u al-Muslima Jahluhu (1447 H) oleh Divisi Ilmiah Masjidilharam & Masjid Nabawi: Akidah, Ibadah (Bersuci, Salat, Zakat, Puasa, Haji), & 10 Kaidah Muamalat."
   },
   {
-    title:"02 · Fiqih Thaharah & Salat Lengkap",
-    slug:"thaharah-salat/",
-    icon:"💧",
-    category:"Fiqih Ibadah",
-    status:"soon",
-    statusLabel:"Segera hadir",
-    meta:"Placeholder topik berikutnya",
-    desc:"Pendalaman praktis seputar jenis air, najis, wudu, tayamum, mandi wajib, syarat & rukun salat, hingga sujud sahwi dan salat jenazah."
+    title:"02 · Ringkasan Akidah Islam",
+    slug:"nubzah-fil-aqidah.html",
+    icon:"🕋",
+    category:"Akidah",
+    status:"ready",
+    statusLabel:"Tersedia",
+    meta:"106 hal · 6 Rukun Iman · Glosarium · Kuis 12 Soal",
+    desc:"Panduan interaktif kitab Nubżah fī al-'Aqīdah al-Islāmiyyah (1446 H) karya Syekh Muhammad bin Şālih al-'Uṡaimīn: Agama Islam, 5 Rukun Islam, 6 Pilar Akidah Islam, hingga 7 Tujuan Akidah."
   },
   {
     title:"03 · Panduan Zakat, Puasa & Haji",
