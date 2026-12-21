@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portal Materi Agama Islam — muslim.cahyasri.web.id</title>
-<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam di muslim.cahyasri.web.id: Hal-Hal yang Wajib Diketahui Seorang Muslim (Akidah, Ibadah, Muamalat) dan Ringkasan Akidah Islam karya Syekh Muhammad bin Shalih al-Utsaimin.">
+<meta name="description" content="Kumpulan materi pembelajaran interaktif Agama Islam di muslim.cahyasri.web.id: Hal-Hal yang Wajib Diketahui Seorang Muslim, Ringkasan Akidah Islam, Tiga Asas Agama Beserta Dalilnya, dan Akidah yang Benar versus Akidah Batil.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://muslim.cahyasri.web.id/">
 <meta property="og:type" content="website">
@@ -95,12 +95,12 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     <div class="hero">
       <div class="kicker">Kumpulan Modul Pembelajaran Interaktif Agama Islam</div>
       <h1>Pilih Topik <span style="color:var(--acc)">Kajian Islam</span></h1>
-      <p class="lead">Pelajari dasar-dasar agama Islam yang wajib diketahui seorang Muslim secara terstruktur dan mudah dipahami: mulai dari <b>01 · Hal-Hal yang Wajib Diketahui Seorang Muslim</b> (Akidah, Ibadah, dan Muamalat) hingga <b>02 · Ringkasan Akidah Islam</b> karya Syekh Muhammad bin Ṣāliḥ al-‘Uṡaimīn.</p>
+      <p class="lead">Pelajari dasar-dasar agama Islam secara terstruktur, interaktif, dan mudah dipahami lengkap dengan dalil Al-Qur’an dan Hadis dari risalah resmi Badan Urusan Keagamaan Masjidilharam dan Masjid Nabawi.</p>
     </div>
 
     <div class="controls">
       <div class="search">
-        <input type="search" id="q" placeholder="Cari topik (mis. akidah, tauhid, salat, zakat, takdir, malaikat...)" aria-label="Cari topik materi">
+        <input type="search" id="q" placeholder="Cari topik (mis. akidah, tauhid, salat, zakat, tagut, sahabat...)" aria-label="Cari topik materi">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
     </div>
@@ -111,7 +111,7 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 
 <footer>
   <div class="wrap foot">
-    <span>Struktur satu folder: <code>index.html</code> · <code>ma-la-yasa.html</code> · <code>nubzah-fil-aqidah.html</code></span>
+    <span>Struktur satu folder: <code>index.html</code> · <code>ma-la-yasa.html</code> · <code>nubzah-fil-aqidah.html</code> · <code>tsalatsatul-usul.html</code> · <code>aqidah-sahihah.html</code></span>
     <span id="statCount"></span>
   </div>
 </footer>
@@ -135,7 +135,7 @@ var TOPICS=[
     category:"Dasar Islam",
     status:"ready",
     statusLabel:"Tersedia",
-    meta:"Bab I–III · 153 hal · Glosarium · Kuis 12 Soal",
+    meta:"Bab I–III · 153 hal · Dalil & Kuis 12 Soal",
     desc:"Ringkasan interaktif risalah Mā Lā Yasa'u al-Muslima Jahluhu (1447 H) oleh Divisi Ilmiah Masjidilharam & Masjid Nabawi: Akidah, Ibadah (Bersuci, Salat, Zakat, Puasa, Haji), & 10 Kaidah Muamalat."
   },
   {
@@ -148,7 +148,7 @@ var TOPICS=[
     meta:"106 hal · 6 Rukun Iman · 7 Tujuan Akidah · Kuis 12 Soal",
     desc:"Panduan interaktif kitab Syarh Uṣūl al-Īmān karya Syekh Muhammad bin Ṣāliḥ al-‘Uṡaimīn (1446 H): Agama Islam, Rukun Islam, 6 Pilar Akidah Islam lengkap dengan dalil & bantahan kelompok menyimpang, serta 7 Tujuan Akidah."
   },
-{
+  {
     title:"03 · Tiga Asas Agama Beserta Dalilnya (Ṡalāṡatul-Uṣūl)",
     slug:"tsalatsatul-usul.html",
     icon:"📜",
@@ -159,17 +159,15 @@ var TOPICS=[
     desc:"Panduan interaktif kitab Ṡalāṡatul-Uṣūl wa Adillatuhā (1443 H) karya Syekh Muhammad at-Tamīmiy: 4 persoalan wajib, mengenal Allah, agama Islam, & Nabi Muhammad ﷺ beserta dalilnya."
   },
   {
-    title:"04 · Panduan Zakat, Puasa & Haji",
-    slug:"zakat-puasa-haji.html",
-    icon:"🌙",
-    category:"Fiqih Ibadah",
-    status:"soon",
-    statusLabel:"Segera hadir",
-    meta:"Slot topik berikutnya",
-    desc:"Simulasi nisab & kadar zakat (ternak, hasil bumi, uang, dagang, fitrah), pembatal puasa, serta manasik haji tamatuk/ifrad/qiran."
+    title:"04 · Akidah yang Benar versus Akidah Batil",
+    slug:"aqidah-sahihah.html",
+    icon:"🛡️",
+    category:"Akidah",
+    status:"ready",
+    statusLabel:"Tersedia",
+    meta:"50 hal · Walā’ & Barā’ · Dalil & Kuis 12 Soal",
+    desc:"Panduan interaktif risalah Al-‘Aqīdah aṣ-Ṣaḥīḥah wa Mā Yuḍādduhā (1447 H) karya Syekh Abdul Aziz bin Abdullah bin Bāz: 6 rukun akidah yang benar, sikap terhadap sahabat, dan bantahan terhadap akidah menyimpang."
   }
-
-  
 ];
 
 var activeCat="Semua";
